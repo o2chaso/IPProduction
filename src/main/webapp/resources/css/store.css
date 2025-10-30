@@ -1,0 +1,176 @@
+@charset "UTF-8";
+
+@charset "UTF-8";
+
+/* ------------------ 기본 세팅 ------------------ */
+html, body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+	box-sizing: border-box;
+	background-color: #f8fbff; /* 연한 블루 톤 */
+}
+
+/* ------------------ 카드 리스트 전체 ------------------ */
+.card__wrap {
+	padding: 60px 0;
+}
+
+.card__inner {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 25px;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+/* ------------------ 개별 카드 ------------------ */
+.card {
+	background: #ffffff;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	overflow: hidden;
+	transition: all 0.3s ease;
+	position: relative;
+}
+
+.card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 6px 15px rgba(0, 123, 255, 0.25);
+}
+
+/* ------------------ 이미지 영역 ------------------ */
+.card__header img {
+	width: 100%;
+	height: 200px;
+	object-fit: cover;
+	border-bottom: 1px solid #eee;
+}
+
+/* 품절 오버레이 */
+.soldout-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	font-size: 26px;
+	font-weight: bold;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	letter-spacing: 3px;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+	border-radius: 12px;
+}
+
+/* ------------------ 본문 영역 ------------------ */
+/* 카드 본문: 세로 정렬 통일 */
+.card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;              /* 카드 높이 자동 확장 */
+}
+
+.card__body .tit {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #222;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;     /* 정확히 2줄까지만 표시 */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 40px;              /* 줄 간격 맞춰서 고정 */
+  line-height: 20px;         /* (16px + 4px 여백 감안) */
+}
+
+/* 버튼 하단 고정 */
+.card__body .btn {
+  margin-top: auto;          /* 남은 공간 전부 밀어내서 아래 정렬 */
+  align-self: flex-start;
+}
+
+/* ------------------ 별점 ------------------ */
+.stars {
+	display: flex;
+	align-items: center;
+	margin-bottom: 8px;
+}
+
+.stars i {
+	color: #FFD700;
+	font-size: 15px;
+	margin-right: 2px;
+	transition: transform 0.2s ease;
+}
+
+.stars i.fa-regular {
+	color: #ddd;
+}
+
+.stars i:hover {
+	transform: scale(1.2);
+}
+
+.avg-score {
+	font-size: 13px;
+	color: #444;
+	margin-left: 4px;
+	font-weight: bold;
+}
+
+.no-review {
+	font-size: 13px;
+	color: #999;
+	margin-bottom: 8px;
+}
+
+/* ------------------ 가격 ------------------ */
+.desc {
+	font-size: 15px;
+	font-weight: bold;
+	color: #222;
+	margin: 6px 0;
+}
+
+.desc::before {
+	content: "💰 ";
+}
+
+/* ------------------ 버튼 ------------------ */
+.btn {
+	display: inline-block;
+	background: #007bff;
+	color: white;
+	padding: 8px 14px;
+	border-radius: 6px;
+	font-size: 14px;
+	text-decoration: none;
+	transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+	background: #0056b3;
+	transform: translateY(-2px);
+}
+
+/* ------------------ 반응형 ------------------ */
+@media ( max-width : 768px) {
+	.card__inner {
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: 20px;
+	}
+	.card__body .tit {
+		font-size: 15px;
+	}
+	.desc {
+		font-size: 14px;
+	}
+}

@@ -1,0 +1,152 @@
+@charset "UTF-8";
+
+/* 🎯 streaming.jsp 전용 네임스페이스 */
+body {
+  background-color: #ffffff;
+}
+
+/* 전체 컨테이너 */
+.video-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 0 60px 0;
+}
+
+/* 섹션 제목 */
+.section-title {
+  text-align: center;
+  margin: 40px 0 15px 0;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #2b4aa3;
+}
+
+/* 영상 카드 */
+.video-card {
+  position: relative;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(43, 120, 228, 0.15);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  width: 300px;
+}
+
+/* 마우스 호버 시 */
+.video-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(43, 120, 228, 0.25);
+}
+
+/* 썸네일 */
+.video-thumb {
+  width: 100%;
+  border-radius: 12px 12px 0 0;
+  transition: all 0.3s ease;
+}
+
+.video-card:hover .video-thumb {
+  filter: brightness(1.05);
+}
+
+/* 영상 정보 */
+.video-info {
+  padding: 12px 15px 18px 15px;
+}
+
+.video-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 5px;
+}
+
+.video-info .channel {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.video-info .time {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* 배지 (LIVE, UPCOMING 등) */
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: #fff;
+  background-color: #2b78e4;
+  box-shadow: 0 2px 6px rgba(43, 120, 228, 0.3);
+}
+
+/* 상태별 색상 */
+.video-card.live .badge {
+  background-color: #e53935;
+}
+
+.video-card.upcoming .badge {
+  background-color: #fbc02d;
+  color: #000;
+}
+
+.video-card.latest .badge {
+  background-color: #43a047;
+}
+
+
+/* 필터 버튼 영역 */
+.filter-buttons {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.filter-buttons button {
+  background: transparent;
+  border: none;
+  color: #2b78e4;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+/* 마우스 호버 시 */
+.filter-buttons button:hover {
+  color: #1a4ecb;
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(43, 120, 228, 0.25);
+}
+
+/* 현재 선택된 버튼(active 클래스) */
+.filter-buttons button.active {
+  color: #ffffff;
+  background-color: #2b78e4;
+  box-shadow: 0 0 10px rgba(43, 120, 228, 0.35);
+  transform: scale(1.1);
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .video-grid {
+    gap: 15px;
+  }
+  .video-card {
+    width: 90%;
+  }
+  .section-title {
+    font-size: 1.3rem;
+  }
+}

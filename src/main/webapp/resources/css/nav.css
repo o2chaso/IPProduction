@@ -1,0 +1,284 @@
+@charset "UTF-8";
+
+html {
+  overflow-y: scroll; /* 항상 스크롤바 공간 확보 */
+  scrollbar-gutter: stable; /* 크롬/엣지용 - 스크롤 유무 관계없이 위치 유지 */
+}
+
+/* Global Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  color: #111;
+  background: #fff;
+}
+
+/* Nav Bar */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  width: 100%;
+  min-width: 320px; /* 모바일에서 깨짐 방지 */
+}
+
+/* 전체 래퍼 */
+.nav__wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 90px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  transition: all 0.2s ease;
+}
+
+/* 왼쪽: 로고 + 메뉴 */
+.nav__left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.nav__brand {
+  text-decoration: none;
+  font-weight: 700;
+  color: #111;
+  font-size: 1.25rem;
+  position: relative;
+  left: -70px;
+  white-space: nowrap;
+}
+
+.nav__links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.nav__link {
+  text-decoration: none;
+  color: #111;
+  font-weight: 600;
+  font-size: 0.95rem;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.2s ease;
+}
+
+.nav__link:hover {
+  color: #2b78e4;
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: #2b78e4;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.nav__link:hover::after {
+  transform: scaleX(1);
+}
+
+/* 가운데: 검색창 */
+.nav__center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+
+.nav__search {
+  display: flex;
+  align-items: center;
+  min-width: 180px;
+  max-width: 280px;
+}
+
+.nav__input {
+  height: 32px;
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  padding: 0 12px;
+  outline: none;
+  font-size: 14px;
+}
+
+.nav__input:focus {
+  border-color: #2b78e4;
+}
+
+.nav__btn {
+  background: #4e73df;
+  border: none;
+  color: white;
+  font-size: 14px;
+  width: 32px;
+  height: 32px;
+  margin-left: 5px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.nav__btn:hover {
+  background: #2e59d9;
+}
+
+/* 오른쪽: 로그인/회원가입/드롭다운 */
+.nav__right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.nav__auth, .nav__dropdown {
+  display: flex;
+  gap: 12px;
+}
+
+.nav__auth a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #111;
+  font-size: 0.95rem;
+}
+
+/* 역할 배지 */
+.role-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.role-badge.운영자 { background: #f00; }
+.role-badge.운영진 { background: #3498db; }
+.role-badge.매니저 { background: #9b59b6; }
+.role-badge.인사과 { background: #16a085; }
+.role-badge.급여담당자 { background: #f39c12; }
+.role-badge.재무담당자 { background: #2980b9; }
+.role-badge.회계담당자 { background: #2c3e50; }
+.role-badge.우수회원,
+.role-badge.정회원,
+.role-badge.일반회원 { background: #2ecc71; }
+.role-badge.권한없음 { background: #7f8c8d; }
+
+/* ===== 네비게이션 고정 보호 ===== */
+.nav, .nav * {
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+  vertical-align: middle !important;
+  box-sizing: border-box !important;
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+  .nav__wrap {
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+    padding: 10px 20px;
+  }
+
+  .nav__brand {
+    position: static;
+    font-size: 1.1rem;
+    left: 0;
+  }
+
+  .nav__links {
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .nav__center {
+    order: 3;
+    width: 100%;
+  }
+
+  .nav__search {
+    justify-content: center;
+    max-width: 260px;
+    width: 100%;
+  }
+
+  .nav__right {
+    justify-content: center;
+    margin: 5px 0 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav__wrap {
+    padding: 8px;
+  }
+
+  .nav__brand {
+    font-size: 1rem;
+  }
+
+  .nav__link {
+    font-size: 0.85rem;
+  }
+
+  .nav__input {
+    min-width: 140px;
+    font-size: 12px;
+  }
+
+  .nav__btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .role-badge {
+    font-size: 0.7rem;
+    padding: 3px 6px;
+  }
+}
+
+/* 네비게이션 픽셀 기준선 완전 고정 */
+.nav {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transform: translateZ(0); /* GPU 고정 */
+}
+
+.nav__wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  transform: translateZ(0); /* 기준선 픽셀 락 */
+}
+
+.nav * {
+  line-height: normal !important;
+  vertical-align: middle !important;
+  transform: translateZ(0); /* 서브픽셀 보정 */
+}

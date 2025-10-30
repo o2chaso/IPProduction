@@ -1,0 +1,133 @@
+@charset "UTF-8";
+@charset "UTF-8";
+
+/* ====== 기본 ====== */
+body {
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+  background-color: #f8faff;
+  margin: 0;
+  padding: 30px 0;
+  color: #333;
+}
+
+h2 {
+  text-align: center;
+  color: #2b78e4;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+}
+
+/* ====== 폼 전체 영역 ====== */
+form {
+  width: 90%;
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(43, 120, 228, 0.1);
+}
+
+/* ====== 테이블 폼 ====== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+th {
+  width: 30%;
+  text-align: left;
+  padding: 10px 0;
+  font-weight: 600;
+  color: #2b78e4;
+  vertical-align: middle;
+}
+
+td {
+  padding: 10px 0;
+}
+
+/* ====== 입력창 공통 ====== */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfd7e3;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #2b78e4;
+  box-shadow: 0 0 0 3px rgba(43, 120, 228, 0.15);
+}
+
+/* ====== 버튼 영역 ====== */
+.btns {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.btns button {
+  background: #2b78e4;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btns button:hover {
+  background: #1f5fbf;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(43, 120, 228, 0.25);
+}
+
+/* 취소 버튼 (보조색) */
+.btns button[type="button"] {
+  background: #6c757d;
+}
+
+.btns button[type="button"]:hover {
+  background: #5a6268;
+  box-shadow: 0 4px 8px rgba(108, 117, 125, 0.25);
+}
+
+/* ====== 반응형 ====== */
+@media (max-width: 500px) {
+  form {
+    padding: 20px;
+  }
+
+  th {
+    width: 100%;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  td {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  table {
+    display: block;
+  }
+
+  .btns {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

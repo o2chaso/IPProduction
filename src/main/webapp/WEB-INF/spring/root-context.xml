@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:mybatis-spring="http://mybatis.org/schema/mybatis-spring"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="
+          http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+          http://mybatis.org/schema/mybatis-spring http://mybatis.org/schema/mybatis-spring-1.2.xsd
+          http://www.springframework.org/schema/tx https://www.springframework.org/schema/tx/spring-tx.xsd">
+          
+	<!-- Root Context: defines shared resources visible to all other web components -->
+	<!-- 데이터베이스 연동을 위한 설정(JDBC설정) -->	
+  <!-- <property name="url" value="jdbc:mysql://localhost:3306/springgroup08" /> -->
+	<bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+		<property name="driverClassName" value="com.mysql.jdbc.Driver" />
+		<property name="url" value="jdbc:mysql://localhost:3306/springGroup08?useSSL=false&amp;serverTimezone=Asia/Seoul"/>
+		<property name="username" value="root" />
+		<property name="password" value="1234" />
+	</bean>
+	<bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+		<property name="dataSource" ref="dataSource"></property>
+		<property name="mapperLocations" value="classpath:mappers/**/*Mapper.xml"></property>
+		<property name="typeAliasesPackage" value="com.spring.springGroupS08.vo"></property>
+		<property name="configLocation" value="classpath:mybatis-config.xml"/>
+	</bean>
+	<!-- sqlSessionTemplate 설정(sqlSession객체를 사용할 시 필요) -->
+	<bean id="sqlSessionTemplate" class="org.mybatis.spring.SqlSessionTemplate">
+		<constructor-arg index="0" ref="sqlSessionFactory" />	
+	</bean>
+	<!-- Mapper의 정보를 주입하기위한 DAO객체의 위치설정 -->
+	<mybatis-spring:scan base-package="com.spring.springGroupS08.dao"/>
+	<!-- 메일사용을 위한 라이브러리 주입(Bean 등록) -->
+	<bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
+		<property name="host" value="smtp.gmail.com" />
+		<property name="port" value="587" />
+		<property name="username" value="vocalyui123@gmail.com" />
+		<property name="password" value="rgvixyywkhtqfcpr" />
+		<property name="javaMailProperties">
+		  <props>
+		    <prop key="mail.transport.protocol">smtp</prop>
+		    <prop key="mail.smtp.starttls.enable">true</prop>
+		    <prop key="mail.smtp.ssl.protocols">TLSv1.2</prop>
+		    <prop key="mail.smtp.ssl.trust">smtp.gmail.com</prop>
+		    <prop key="mail.debug">true</prop>
+		  </props>
+		</property>
+	</bean>
+	<!-- 트랜잭션 매니저 등록 -->
+	<bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+	  <property name="dataSource" ref="dataSource" />
+	</bean>
+	<!-- @Transactional 애노테이션 활성화 -->
+	<tx:annotation-driven transaction-manager="transactionManager"/>
+	
+	
+</beans>

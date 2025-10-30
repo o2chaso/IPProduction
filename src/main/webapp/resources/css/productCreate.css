@@ -1,0 +1,159 @@
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #f9f9fb;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* 제목 */
+h2 {
+  text-align: center;
+  font-weight: 600;
+  color: #333;
+  margin-top: 40px;
+}
+
+/* 테이블 전체 */
+table {
+  width: 90%;
+  margin: 40px auto;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* 테이블 셀 */
+th, td {
+  padding: 18px 25px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+th {
+  width: 200px;
+  background-color: #f3f6ff;
+  font-weight: 600;
+  color: #3f72ff;
+}
+
+td {
+  background-color: #fff;
+}
+
+/* 입력 필드 */
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 90%;
+  padding: 14px 20px;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #3f72ff;
+}
+
+/* 파일 업로드 */
+input[type="file"] {
+  padding: 10px 0;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* 미리보기 */
+#preview {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#preview img {
+  width: 140px;
+  height: auto;
+  margin: 8px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* 하단 버튼 영역 */
+td[colspan="2"] {
+  background-color: #fafafa;
+  text-align: center;
+  padding: 25px;
+}
+
+.left-btns,
+.right-btns {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.left-btns {
+  float: left;
+}
+
+.right-btns {
+  float: right;
+}
+
+/* 돌아가기 / 스토어 확인 */
+.left-btns a {
+  border: none;
+  background: #3f72ff;
+  color: #fff;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-left: 8px;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+}
+
+/* 등록 / 초기화 버튼 */
+.right-btns button {
+  border: none;
+  background: #3f72ff;
+  color: #fff;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-left: 8px;
+  transition: background-color 0.2s ease;
+}
+
+/* 호버 효과 */
+.right-btns button:hover {
+  background-color: #335eea;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  table {
+    width: 100%;
+  }
+  th, td {
+    display: block;
+    width: 100%;
+  }
+  .left-btns, .right-btns {
+    float: none;
+    text-align: center;
+    margin-top: 10px;
+  }
+}

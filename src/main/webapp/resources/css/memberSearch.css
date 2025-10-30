@@ -1,0 +1,146 @@
+@charset "UTF-8";
+/* ====== 전체 ====== */
+
+h2 {
+  text-align: center;
+  display: block;
+  width: 100%;
+  margin: 40px auto 20px auto;
+  font-size: 1.8rem;
+  padding-bottom: 6px;
+}
+
+/* ====== 상단 버튼 영역 ====== */
+.info {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 20px auto;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+/* 버튼 & 링크 공통 스타일 */
+.info a,
+.info button {
+  display: inline-block;
+  background: #2b78e4;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: 8px;
+}
+
+.info a,
+.info button {
+  font-size: 15px; /* 명시적으로 지정 */
+  line-height: 1;  /* 높이 정렬 통일 */
+}
+
+.info a:hover,
+.info button:hover {
+  background: #1f5fbf;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(43, 120, 228, 0.25);
+}
+
+/* ====== 테이블 영역 ====== */
+table {
+  width: 95%;
+  max-width: 1200px;
+  margin: 20px auto 60px;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background-color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* 테이블 헤더 */
+th {
+  background-color: #2b78e4;
+  color: #fff;
+  padding: 12px 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* 테이블 본문 */
+td {
+  padding: 10px;
+  font-size: 0.9rem;
+  color: #333;
+  text-align: center;
+  border-bottom: 1px solid #e5e9f0;
+}
+
+/* 행 hover 효과 */
+tr:hover {
+  background-color: #f2f7ff;
+}
+
+/* 프로필 이미지 */
+td img {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #dbe8ff;
+}
+
+/* 수정 버튼 */
+td button {
+  background: #4e73df;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+td button:hover {
+  background: #2e59d9;
+  transform: translateY(-2px);
+}
+
+/* 상태 컬러 강조 */
+td:has(.status-active) {
+  color: #2ecc71;
+  font-weight: 600;
+}
+
+td:has(.status-inactive) {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  table, th, td {
+    font-size: 0.8rem;
+  }
+  
+  td img {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .info {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+}

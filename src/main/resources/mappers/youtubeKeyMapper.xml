@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.spring.springGroupS08.dao.YoutubeKeyDAO">
+	<insert id="insertApiKey">
+	  INSERT INTO api_key (key_value, created_at)
+	  VALUES (#{keyValue}, NOW());
+	</insert>
+	
+	<update id="updateApiKey">
+	  UPDATE api_key
+	  SET key_value = #{keyValue}, created_at = NOW()
+	  WHERE id = (
+    	SELECT t.id FROM (
+      	SELECT id FROM api_key ORDER BY created_at DESC LIMIT 1
+    	) AS t
+  	);
+	</update>
+	
+  <select id="getApiKey" resultType="string">
+   	SELECT key_value FROM api_key ORDER BY created_at DESC LIMIT 1;
+  </select>
+  
+  <select id="countKeys" resultType="int">
+	  SELECT COUNT(*) FROM api_key;
+	</select>
+	
+	<select id="getLatestKey" resultType="YoutubeKeyVO">
+	  SELECT * FROM api_key ORDER BY created_at DESC LIMIT 1;
+	</select>
+</mapper>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.spring.springGroupS08.dao.CartDAO">
+	<!-- 로그인한 사용자의 장바구니 전체 조회 -->
+  <select id="getCartList" resultType="CartVO">
+    SELECT 
+      c.cart_id        AS cartId,
+      c.user_id        AS userId,
+      c.product_id     AS productId,
+      c.quantity       AS quantity,
+      c.total_price    AS totalPrice,
+      c.created_at     AS createdAt,
+      c.updated_at     AS updatedAt,
+      p.name           AS productName,
+      p.price          AS salePrice,
+      img.stored_name  AS imageName
+	  FROM cart c
+	  JOIN product p 
+	    ON c.product_id = p.product_id
+	  LEFT JOIN product_images img 
+	    ON img.product_id = p.product_id
+	  WHERE c.user_id = #{userId}
+	  GROUP BY c.cart_id
+	  ORDER BY c.created_at DESC
+  </select>
+	
+	<!-- 기본 장바구니 항목 조회 -->
+	<select id="getAddCart" resultType="CartVO">
+		SELECT * FROM cart
+		WHERE user_id = #{userId} AND product_id = #{productId}
+	</select>
+	
+	<!-- cartId 기준 단일 조회 -->
+	<select id="getCartById" resultType="CartVO">
+		SELECT * FROM cart
+		WHERE cart_id = #{cartId}
+	</select>
+	
+	<!-- 새 항목 추가 -->
+	<insert id="insertCart" parameterType="CartVO">
+		INSERT INTO cart (user_id, product_id, quantity, total_price)
+    VALUES (#{vo.userId}, #{vo.productId}, #{vo.quantity}, #{vo.totalPrice})
+	</insert>
+	
+	<!-- 수량 업데이트 -->
+	<update id="updateQuantity">
+	  UPDATE cart c
+	  JOIN product p ON c.product_id = p.product_id
+	  SET 
+	    c.quantity = #{newQty},
+	    c.updated_at = NOW(),
+	    c.total_price = p.price * #{newQty}
+	  WHERE c.cart_id = #{cartId}
+	</update>
+
+	<!-- 장바구니: 수량 및 총합 수정(+/- 버튼용) -->
+	<update id="updateCartQty">
+		UPDATE cart
+		SET
+			quantity		= #{quantity},
+			updated_at	= NOW()
+		WHERE cart_id = #{cartId}	
+	</update>
+
+
+	<!-- 개별 삭제 -->
+	<delete id="deleteCartById" parameterType="long">
+		DELETE FROM cart
+		WHERE cart_id = #{cartId}
+	</delete>
+	<!-- 선택 삭제 -->
+	<delete id="deleteCartList" parameterType="list">
+		DELETE FROM cart
+		WHERE cart_id IN
+		<foreach collection="cartIds" item="id" open="(" separator="," close=")">
+			#{id}
+		</foreach>
+	</delete>
+	
+	<!-- 전체 삭제 -->
+	<delete id="deleteAllCart" parameterType="long">
+		DELETE FROM cart
+		WHERE user_id = #{userId}
+	</delete>
+</mapper>

@@ -1,0 +1,85 @@
+@charset "UTF-8";
+
+/* 💡 전체 배경 및 레이아웃 */
+.streaming-board {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 50px;
+  padding: 50px;
+  background-color: #fff;
+  min-height: 90vh;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+/* 좌측 영상 */
+.streaming-board iframe {
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(60, 120, 240, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 우측 정보 카드 */
+.streaming-board > div:last-child {
+  background-color: #f9fbff;
+  border-radius: 14px;
+  padding: 25px 30px;
+  box-shadow: 0 3px 10px rgba(43, 120, 228, 0.15);
+  max-width: 400px;
+}
+
+.streaming-board h2 {
+  font-size: 1.4rem;
+  color: #2458e4;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.streaming-board p {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.streaming-board p[style*="gray"] {
+  color: #666 !important;
+}
+
+.streaming-board p[style*="italic"] {
+  font-style: italic !important;
+  color: #2b78e4 !important;
+  margin-top: 25px;
+}
+
+/* 뒤로가기 버튼 */
+.streaming-board + div form button {
+  background-color: #2b78e4;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+.streaming-board + div form button:hover {
+  background-color: #1c57c9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(43, 120, 228, 0.3);
+}
+
+/* 📱 반응형 */
+@media (max-width: 1200px) {
+  .streaming-board {
+    flex-direction: column;
+    align-items: center;
+  }
+  .streaming-board iframe {
+    width: 90vw;
+    height: 60vw;
+  }
+  .streaming-board > div:last-child {
+    margin-top: 25px;
+    max-width: 90%;
+  }
+}

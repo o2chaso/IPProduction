@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.spring.springGroupS08.dao.ProductDAO">
+	<!-- 
+		resultMap: DB 쿼리 결과를 VO 객체 구조에 맞게 매핑하는 설정 
+		- id:"productImageMap" → resultMap 이름(식별자)
+		- productVO 하위에 List<ProductImageVO> images;를 맵핑해야 하기 때문에 result + collection을 사용
+		- resultType을 쓰면 단일 테이블 → 단일 VO 매핑만 가능해서 조인 시엔 부족함.
+	-->
+	<!-- product 와 product_images Join -->
+	<resultMap id="productImageMap" type="ProductVO" >
+		<!-- ProductVO의 PK 매핑 -->
+		<!-- product.product_id → ProductVO.productId -->
+		<id property="productId" column="product_id" />
+		<!-- 일반 필드 매핑 -->
+		<result property="category" 	 column="category" />
+		<result property="name" 			 column="name" />
+		<result property="price" 			 column="price" />
+		<result property="stock" 			 column="stock" />
+		<result property="description" column="description" />
+		<result property="views" 		 	 column="views" />
+		<result property="createdAt" 	 column="product_created_at" />
+		<result property="updatedAt"   column="product_updated_at" />
+		<result property="status"      column="status" />
+		<result property="totalSales" 	column="totalSales" />
+		<result property="totalAmount" 	column="totalAmount" />
+		<result property="averageRating" column="average_rating" />
+		<result property="reviewCount" column="review_count" />
+		<!-- 
+			이미지 리스트 맵핑 
+			productVO 내부의 List<ProductImageVO> 매핑
+		-->
+		<collection property="images" ofType="ProductImageVO">
+			<id property="imageId" 			    column="image_id" />
+			<result property="productId" 		column="product_id" />
+			<result property="originalName" column="original_name" />
+			<result property="storedName" 	column="stored_name" />
+			<result property="size" 				column="size" />
+			<result property="createdAt"		column="image_created_at" />
+			<result property="updatedAt" 		column="image_updated_at" />
+		</collection>
+	</resultMap>
+	
+	<!-- 
+		LEFT JOIN을 사용한 이유:
+		- 상품(product)은 반드시 존재하지만, 이미지(productImage)는 없을 수도 있음.
+		- INNER JOIN을 쓰면 이미지 없는 상품은 결과에서 제외됨
+		- LEFT JOIN은 "왼쪽 테이블(product)"을 기준으로 모든 행을 가져오고,
+			이미지가 없으면 image 컬럼들이 NULL로 채워짐
+		- 따라서 '이미지가 없는 상품도 리스트에 노출'할 수 있음.
+		
+		- DB에서 product와 Image를 조인 → ResultSet이 "상품+이미지 조합"으로 여러 행(row)을 반환
+		- MyBatis resultMap의 <collection>이 같은 product_id를 가진 행들을 모아서
+			productVO 1개 + List<ProductImageVO> 구조로 자동 변환
+	 -->
+	<select id="getAllProduct" resultMap="productImageMap">
+		SELECT p.product_id, p.category, p.name, p.price, p.stock, p.description,
+					 p.views, 
+					 p.created_at AS product_created_at, 
+					 p.updated_at AS product_updated_at, 
+					 p.status,
+					 ROUND(AVG(r.rating), 1) AS average_rating,
+    			 COUNT(r.review_id) AS review_count,
+					 
+					 i.image_id, i.product_id, i.original_name, i.stored_name,
+					 i.size, 
+					 i.created_at AS image_created_at, 
+					 i.updated_at AS image_updated_at,
+					 
+					 COALESCE(SUM(od.quantity), 0) AS totalSales,
+					 COALESCE(SUM(od.subtotal), 0) AS totalAmount
+		FROM product p 
+		LEFT JOIN product_images i ON p.product_id = i.product_id
+		LEFT JOIN order_detail  od ON p.product_id = od.product_id
+		LEFT JOIN product_reviews r ON p.product_id = r.product_id
+		GROUP BY p.product_id, p.category, p.name, p.price, p.stock, p.description,
+						 p.views,
+						 p.created_at, 
+					   p.updated_at, 
+						 p.status,
+						 
+						 i.image_id, i.product_id, i.original_name, i.stored_name,
+						 i.size, i.created_at, i.updated_at
+						 
+		ORDER BY p.status DESC, p.created_at DESC
+	</select>
+	<!-- 카테고리 조회 -->
+	<select id="getProductsByCategory" parameterType="string" resultMap="productImageMap">
+		SELECT p.product_id, p.category, p.name, p.price, p.stock, p.description,
+					 p.views, 
+					 p.created_at AS product_created_at, 
+					 p.updated_at AS product_updated_at, 
+					 p.status,
+					 
+					 i.image_id, i.product_id, i.original_name, i.stored_name,
+					 i.size, 
+					 i.created_at AS image_created_at, 
+					 i.updated_at AS image_updated_at,
+					 
+					 COALESCE(SUM(od.quantity), 0) AS totalSales,
+					 COALESCE(SUM(od.subtotal), 0) AS totalAmount
+		FROM product p 
+		LEFT JOIN product_images i ON p.product_id = i.product_id
+		LEFT JOIN order_detail  od ON p.product_id = od.product_id
+		WHERE category = #{category}
+		GROUP BY p.product_id, p.category, p.name, p.price, p.stock, p.description,
+						 p.views,
+						 p.created_at, 
+					   p.updated_at, 
+						 p.status,
+						 
+						 i.image_id, i.product_id, i.original_name, i.stored_name,
+						 i.size, i.created_at, i.updated_at
+						 
+		ORDER BY p.created_at DESC
+	</select>
+	<!-- 단일 조회 -->
+	<select id="getProductById" parameterType="long" resultMap="productImageMap">
+		SELECT p.product_id, p.category, p.name, p.price, p.stock, p.description,
+					 p.views, 
+					 p.created_at AS product_created_at, 
+					 p.updated_at AS product_updated_at, 
+					 p.status,
+					 ROUND(AVG(r.rating), 1) AS average_rating,
+					 COUNT(r.review_id) AS review_count,
+					 
+					 i.image_id, i.product_id, i.original_name, i.stored_name,
+					 i.size, 
+					 i.created_at AS image_created_at, 
+					 i.updated_at AS image_updated_at,
+					 
+					 COALESCE(SUM(od.quantity), 0) AS totalSales,
+					 COALESCE(SUM(od.subtotal), 0) AS totalAmount
+		FROM product p 
+		LEFT JOIN product_images  i ON p.product_id = i.product_id
+		LEFT JOIN order_detail   od ON p.product_id = od.product_id
+		LEFT JOIN product_reviews r ON p.product_id = r.product_id
+		WHERE p.product_id = #{productId}
+		GROUP BY p.product_id, p.category, p.name, p.price, p.stock, p.description,
+						 p.views,
+						 p.created_at, 
+					   p.updated_at, 
+						 p.status,
+						 p.average_rating,
+						 p.review_count,
+						 
+						 i.image_id, i.product_id, i.original_name, i.stored_name,
+						 i.size, i.created_at, i.updated_at
+	</select>
+
+	<!-- 함께 보면 좋은 상품 -->
+	<select id="getRelatedProducts" resultMap="productImageMap">
+		SELECT p.product_id, p.category, p.name, p.price, p.stock, p.description,
+           p.views, p.created_at AS product_created_at, p.updated_at AS product_updated_at, p.status,
+           i.image_id, i.product_id, i.original_name, i.stored_name, i.size,
+           i.created_at AS image_created_at, i.updated_at AS image_updated_at
+    FROM product p 
+    LEFT JOIN product_images i ON p.product_id = i.product_id
+    WHERE p.category = #{category}
+    	AND p.product_id != #{excludeId}
+      AND p.status = 1
+    GROUP BY p.product_id, p.category, p.name, p.price, p.stock, p.description, p.views, p.created_at, p.updated_at, p.status,
+             i.image_id, i.original_name, i.stored_name, i.size, i.created_at, i.updated_at
+    ORDER BY RAND()
+    LIMIT 4
+	</select>
+	
+	
+	<!-- 상품에 연결된 이미지 목록 조회 -->
+	<select id="getProductImages" parameterType="long" resultType="ProductImageVO">
+		SELECT image_id, product_id, original_name, stored_name, size, created_at, updated_at
+		FROM product_images
+		WHERE product_id = #{productId}
+	</select>
+	<!-- 카테고리 정렬 -->
+	<select id="getAllCategories" resultType="string">
+		SELECT DISTINCT category FROM product ORDER BY category;
+	</select>
+	<!-- 이미지만 조회 -->
+	<select id="getProductImageById" resultType="ProductImageVO">
+		SELECT image_id, product_id, original_name, stored_name, size, created_at, updated_at
+		FROM  product_images
+		WHERE image_id = #{imageId}
+	</select>
+	
+	
+	<!-- 상품 등록 -->
+	<insert id="insertProduct" useGeneratedKeys="true" keyProperty="productId" parameterType="ProductVO">
+		INSERT INTO product (category, name, price, stock, description, status)
+		VALUE(#{vo.category}, #{vo.name}, #{vo.price}, #{vo.stock}, #{vo.description}, #{vo.status})
+	</insert>
+	<!-- 상품 이미지 등록 -->
+	<insert id="insertProductImages" parameterType="ProductImageVO">
+		INSERT INTO product_images (product_id, original_name, stored_name, size)
+		VALUE(#{imageVO.productId}, #{imageVO.originalName}, #{imageVO.storedName}, #{imageVO.size})
+	</insert>
+	<!-- 상세 정보 이미지 등록 -->
+	<insert id="insertImagesUpdate" parameterType="ProductImageVO">
+		INSERT INTO product_images (product_id, original_name, stored_name, size)
+		VALUE(#{vo.productId}, #{vo.originalName}, #{vo.storedName}, #{vo.size})
+	</insert>
+	
+	<!-- 상품 상태 변경 (1: 판매중, 0: 품절, -1:삭제) -->
+	<update id="updateStatus">
+		UPDATE product SET status = #{status} WHERE product_id = #{productId}
+	</update>
+	<!-- 일반 수정 -->
+	<update id="updateProduct">
+		UPDATE product SET name = #{vo.name}, price = #{vo.price}, stock = #{vo.stock}, updated_at = NOW()
+		WHERE product_id = #{vo.productId}
+	</update>
+	<!-- 상세 수정 -->
+	<update id="updateProductAll">
+		UPDATE product SET name = #{vo.name}, price = #{vo.price}, stock = #{vo.stock}, 
+											 description = #{vo.description}, updated_at = NOW()
+		WHERE product_id = #{vo.productId}
+	</update>
+	
+	<delete id="deleteProduct">
+		DELETE FROM product WHERE product_id = #{productId}
+	</delete>
+	<!-- 이미지만 삭제 -->
+	<delete id="deleteProductImage" >
+		DELETE FROM product_images WHERE image_id = #{imageId}
+	</delete>
+
+</mapper>

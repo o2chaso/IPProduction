@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.spring.springGroupS08.dao.UserDAO">
+	<!-- 로그인 -->
+  <select id="getlogin" resultType="UserVO">
+    SELECT * FROM userDB WHERE mid = #{mid} LIMIT 1
+  </select>
+  <!-- 아이디 중복체크 -->
+  <select id="getMidCheck" resultType="UserVO">
+    SELECT * FROM userDB WHERE mid = #{mid}
+  </select>
+  <!-- PK 기준 최신 정보 조회(탈퇴 시 회원의 최신정보와 비교: 비밀번호) -->
+  <select id="getUserByIdx" resultType="UserVO">
+    SELECT 
+	    idx,
+	    mid,
+	    password,
+	    email,
+	    name,
+	    nickname,
+	    birth_date   AS birthDate,
+	    gender,
+	    phone_number AS phoneNumber,
+	    address,
+	    reg_date     AS regDate,
+	    mod_date     AS modDate,
+	    status,
+	    profileImage
+	  FROM userDB
+	  WHERE idx = #{idx}
+	  LIMIT 1
+  </select>
+  <!-- 프로필 조회(mid로 조회) -->
+  <select id="getprofile" resultType="UserVO">
+    SELECT 
+	    idx,
+	    mid,
+	    password,
+	    email,
+	    name,
+	    nickname,
+	    birth_date   AS birthDate,
+	    gender,
+	    phone_number AS phoneNumber,
+	    address,
+	    reg_date     AS regDate,
+	    mod_date     AS modDate,
+	    status,
+	    profileImage
+	  FROM userDB
+	  WHERE mid = #{mid}
+	  LIMIT 1
+  </select>
+  <!-- 프로필 조회(idx: 업데이트/삭제 시 사용. 이미 세션에 mid가 있기에 DB에 mid를 전달할 필요 없음. 유일한 값 idx를 사용하여 중복 위험을 줄이고 조회 -->
+  <select id="getprofileIdx" resultType="UserVO">
+    SELECT * FROM userDB WHERE idx = #{idx}
+  </select>
+  <!-- 닉네임 중복체크 -->
+  <select id="getNickNameCheck" resultType="UserVO">
+    SELECT * FROM userDB WHERE nickname = #{nickname}
+  </select>
+  <!-- 이메일 중복체크 -->
+  <select id="getEmailCheck" resultType="UserVO">
+    SELECT * FROM userDB WHERE email = #{email}
+  </select>
+  <!-- 로그인한 유저 정보 조회 -->
+  <select id="getLoginUser" resultType="UserVO">
+    SELECT * FROM userDB WHERE mid = #{mid}
+  </select>
+  <!-- 전체 유저 리스트 (테스트용) -->
+  <select id="gettestList" resultType="map">
+    SELECT u.idx, u.mid, u.email, u.name, u.status, r.roleName
+    FROM userDB u
+    LEFT JOIN userRoles ur ON u.idx = ur.userId
+    LEFT JOIN roles r ON ur.roleId = r.roleId
+    ORDER BY u.idx
+  </select>
+  <!-- 조직원 리스트 -->
+  <select id="getMemberList" resultType="UserVO">
+    SELECT 
+    	idx, mid, email, name, nickname, birth_date, gender, phone_number, address, reg_date, status, profileImage
+    FROM userDB
+    WHERE status = 3
+    ORDER BY idx ASC
+  </select>
+  <select id="getUserRoles" resultType="string">
+    SELECT r.roleName
+    FROM userRoles ur
+    JOIN roles r ON ur.roleId = r.roleId
+    WHERE ur.userId = #{userId}
+  </select>
+  <!-- 카카오 로그인 -->
+  <select id="kakaoLoginUser" parameterType="string" resultType="UserVO">
+  	SELECT *
+    FROM userDB
+    WHERE email = #{email}
+    AND provider = 'kakao'
+    LIMIT 1
+  </select>
+  <!-- 카카오 연습 -->
+  <select id="getKakaoAddressSearch" resultType="KakaoAddressVO">
+    SELECT * FROM kakaoAddress WHERE address = #{address};
+  </select>
+  <select id="getKakaoAddressList" resultType="KakaoAddressVO">
+    SELECT * FROM kakaoAddress ORDER BY address;
+  </select>
+  <!-- 권한으로 RoleID 조회 -->
+	<select id="getMemberRoleId" parameterType="string" resultType="int" >
+		SELECT roleId
+		FROM roles
+		WHERE roleName = #{role}
+		LIMIT 1
+	</select>  
+  
+  
+  <!-- <insert id="setKakaoAddressInput" useGeneratedKeys="true" keyProperty="idx"> -->
+  <insert id="setKakaoAddressInput">
+	  INSERT INTO kakaoAddress VALUES (default, #{vo.address}, #{vo.latitude}, #{vo.longitude});
+	</insert>
+  <!-- 신규 조직원 추가 -->
+  <insert id="setAddMember" parameterType="UserVO" useGeneratedKeys="true" keyProperty="idx">
+  	INSERT INTO userDB 
+  	(mid, password, email, name, birth_date, gender, phone_number, status, reg_date, mod_date)
+  	VALUES 
+  	(#{vo.mid}, #{vo.password}, #{vo.email}, #{vo.name}, #{vo.birthDate}, #{vo.gender}, #{vo.phoneNumber}, 3, NOW(), NOW())
+  </insert>
+  <!-- Member - 권한 매핑 추가 -->
+  <insert id="setMemberRole">
+  	INSERT INTO userRoles (userId, roleId) VALUES (#{idx}, #{roleId})
+  </insert>
+  
+  
+  
+	<delete id="setKakaoAddressDelete">
+	  DELETE FROM kakaoAddress WHERE address = #{address}
+	</delete>
+  
+  
+  
+  
+  <!-- 회원가입 -->
+  <!-- useGeneratedKeys="true", keyProperty="idx"
+  	데이터 삽입 시 DB에서 생성된 PK(idx)를 자동으로 매핑(vo.setIdx 안해도 됨)
+   -->
+  <insert id="setUserJoin" useGeneratedKeys="true" keyProperty="idx">
+	  INSERT INTO userDB
+	  (mid, password, email, name, nickname, birth_date, gender, phone_number, address, reg_date, mod_date, status)
+	  VALUES
+	  (#{vo.mid}, #{vo.password}, #{vo.email}, #{vo.name}, #{vo.nickname},
+	   #{vo.birthDate, jdbcType=DATE}, #{vo.gender}, #{vo.phoneNumber}, #{vo.address},
+	   NOW(), NOW(), #{vo.status})
+	</insert>
+  <!-- 권한 매핑 INSERT -->
+  <insert id="insertUserRole">
+	  INSERT INTO userRoles (userId, roleId)
+	  VALUES (#{userId}, #{roleId})
+	</insert>
+	<!-- 카카오 회원가입 -->
+  <insert id="setkakaoUserJoin" parameterType="UserVO"
+  	useGeneratedKeys="true" keyProperty="idx">
+	  INSERT INTO userDB (mid, password, name, email, nickname, status, provider, reg_date, mod_date)
+	  VALUES (#{vo.mid}, #{vo.password}, #{vo.name}, #{vo.email}, #{vo.nickname}, #{vo.status}, #{vo.provider}, #{vo.regDate}, #{vo.modDate})
+	</insert>
+  
+  
+  
+  <!-- 프로필 이미지 업데이트 -->
+  <update id="updateProfileImage">
+    UPDATE userDB 
+    SET profileImage = #{loginUser.profileImage}
+    WHERE idx = #{loginUser.idx}
+  </update>
+  <!-- 프로필 정보 업데이트 -->
+  <update id="updateProfile">
+  	UPDATE userDB 
+  	SET email        = #{vo.email},
+  			name         = #{vo.name},
+  			nickname     = #{vo.nickname},
+  			birth_date   = #{vo.birthDate},
+  			gender       = #{vo.gender},
+  			phone_number = #{vo.phoneNumber},
+  			address      = #{vo.address},
+  			mod_date     = NOW()
+  	WHERE idx = #{vo.idx}
+  </update>
+  
+  
+  <!-- 회원 탈퇴 요청 (7일 후 삭제 대상 표시) -->
+	<update id="requestUserDelete">
+	  UPDATE userDB 
+	  SET status = 0, delete_request_date = NOW(), mod_date = NOW()
+	  WHERE idx = #{idx}
+	</update>
+	
+	<!-- 조직원 정보 수정 -->
+	<update id="setUpdateMember" parameterType="UserVO">
+		UPDATE userDB 
+  	SET mid     		 = #{member.mid},
+  			status       = #{member.status},
+  			birth_date   = #{member.birthDate}
+  			
+  	WHERE idx = #{member.idx}
+	</update>
+	
+	<!-- 조직원 권한 변경 -->
+	<update id="updateMemberRole">
+		UPDATE userRoles
+		SET 		roleId = #{roleId}
+		WHERE		userId = ${userId}
+	</update>
+
+
+
+
+
+
+</mapper>

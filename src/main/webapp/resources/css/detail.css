@@ -1,0 +1,438 @@
+@charset "UTF-8";
+
+/* =============================== */
+/* 🛍 상품 상세 페이지 기본 구조 */
+/* =============================== */
+.detail-container {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 30px;
+	width: 80%;
+	margin: 30px auto;
+	position: relative;
+	background: #fff;
+}
+
+.detail-images {
+	flex: 2;
+}
+
+.detail-images img {
+	width: 50%;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	cursor: crosshair;
+	transform: scaleX(1.2);
+	transform-origin: left center;
+	background: #fff;
+}
+
+/* =============================== */
+/* 📦 상품 정보 */
+.detail-info {
+	flex: 1;
+	background: #fff;
+	border-radius: 10px;
+	padding: 20px;
+	box-sizing: border-box;
+}
+
+.detail-info h2 {
+	margin-bottom: 20px;
+}
+
+.price {
+	font-size: 20px;
+	font-weight: bold;
+	color: #d00;
+	margin-bottom: 20px;
+}
+
+.stock {
+	margin-bottom: 15px;
+}
+
+.description {
+	margin-top: 30px;
+	line-height: 1.6;
+}
+
+.btn-area {
+	margin-top: 20px;
+}
+
+.btn-area button {
+	padding: 12px 20px;
+	border: none;
+	cursor: pointer;
+	margin-right: 10px;
+	border-radius: 5px;
+	font-size: 14px;
+	font-weight: bold;
+	transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-area button:hover {
+	transform: scale(1.05);
+}
+
+.buy-btn {
+	background: #007bff;
+	color: #fff;
+}
+
+.cart-btn {
+	background: #28a745;
+	color: #fff;
+}
+
+/* =============================== */
+/* 🔍 이미지 확대 */
+.zoom-preview {
+	position: absolute;
+	top: 0;
+	left: 460px;
+	width: 700px;
+	height: 700px;
+	border: 1px solid #aaa;
+	border-radius: 8px;
+	background-repeat: no-repeat;
+	background-size: 200%;
+	display: none;
+	background-color: #fff;
+	overflow: hidden;
+	box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+	z-index: 5;
+}
+
+/* =============================== */
+/* 🧩 함께 보면 좋은 상품 */
+#relatedProducts {
+	width: fit-content;
+	max-width: 100%;
+	margin-top: 40px;
+	padding: 25px;
+	background-color: #fff;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#relatedProducts h3 {
+	margin-bottom: 20px;
+	font-size: 1.2rem;
+	font-weight: bold;
+	color: #333;
+	border-bottom: 2px solid #ddd;
+	padding-bottom: 8px;
+}
+
+#relatedProducts .related-list {
+	display: flex;
+	gap: 20px;
+	justify-content: flex-start;
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	padding-bottom: 20px;
+}
+
+#relatedProducts .related-list::-webkit-scrollbar {
+	height: 8px;
+}
+
+#relatedProducts .related-list::-webkit-scrollbar-track {
+	background: #f1f1f1;
+	border-radius: 10px;
+}
+
+#relatedProducts .related-list::-webkit-scrollbar-thumb {
+	background: #007bff;
+	border-radius: 10px;
+}
+
+#relatedProducts .related-list::-webkit-scrollbar-thumb:hover {
+	background: #0056b3;
+}
+
+#relatedProducts .related-item {
+	flex: 0 0 auto;
+	width: 180px;
+	background: #fff;
+	border: 1px solid #eee;
+	border-radius: 10px;
+	overflow: hidden;
+	text-align: center;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+	cursor: pointer;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#relatedProducts .related-item:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+}
+
+#relatedProducts .related-item img {
+	width: 100%;
+	height: 100px;
+	object-fit: cover;
+	border-bottom: 1px solid #eee;
+}
+
+#relatedProducts .related-item p {
+	margin: 8px 0;
+	font-size: 14px;
+}
+
+#relatedProducts .related-item strong {
+	color: #e74c3c;
+	font-weight: bold;
+}
+
+/* =============================== */
+/* 💬 리뷰 전체 영역 */
+#review-section {
+	flex-basis: 100%;
+	width: 100%;
+	margin-top: 40px;
+	padding: 25px;
+	background-color: #fff;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	order: 3;
+}
+
+#review-section h3 {
+	margin-bottom: 15px;
+	font-size: 1.2rem;
+	font-weight: bold;
+	color: #333;
+	border-bottom: 2px solid #ddd;
+	padding-bottom: 8px;
+}
+
+#review-list .review-item {
+	border-bottom: 1px solid #eee;
+	padding: 10px 0;
+	font-size: 14px;
+}
+
+/* 리뷰 작성 폼 */
+#review-form {
+	margin-top: 15px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+#review-form textarea {
+	width: 100%;
+	height: 80px;
+	resize: none;
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+	font-size: 14px;
+}
+
+#review-form select, #review-form button {
+	width: fit-content;
+	padding: 8px 14px;
+	border-radius: 6px;
+	border: 1px solid #ccc;
+	font-size: 14px;
+}
+
+#review-form button {
+	background-color: #007bff;
+	color: white;
+	border: none;
+	cursor: pointer;
+}
+
+#review-form button:hover {
+	background-color: #0056b3;
+}
+
+/* =============================== */
+/* ⭐ 별점 스타일 */
+.rating-area .stars i {
+	color: #FFD700;
+	font-size: 20px;
+	margin-right: 2px;
+	transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.rating-area .stars i.fa-regular {
+	color: #ccc;
+}
+
+.rating-area .stars i.fa-star-half-stroke {
+	color: #FFD700;
+}
+
+.rating-area .stars i:hover {
+	transform: scale(1.2);
+	color: #FFEA70;
+}
+
+.rating-area .avg-score {
+	font-size: 15px;
+	color: #444;
+	margin-left: 6px;
+}
+
+.review-item .stars i {
+	color: #FFD700;
+	font-size: 15px;
+	margin-right: 2px;
+}
+
+.review-item .stars i.fa-regular {
+	color: #ccc;
+}
+
+/* =============================== */
+/* 💬 리뷰/답글 공통 스타일 */
+.review-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.review-content, .reply-content {
+	margin-top: 6px;
+	padding: 10px 12px;
+	background: #fafafa;
+	border-radius: 6px;
+	line-height: 1.5;
+}
+
+/* =============================== */
+/* ✨ 버튼: 텍스트형 (깔끔하게 정렬) */
+.review-meta,
+.reply-meta {
+	margin-top: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px; /* 버튼 간격 동일 */
+	flex-wrap: wrap;
+}
+
+.review-meta button,
+.reply-meta button,
+.btn-reply,
+.btn-edit,
+.btn-delete {
+	background: none;
+	border: none;
+	cursor: pointer;
+	font-size: 13px;
+	color: #007bff;
+	padding: 0;
+}
+
+.review-meta button:hover,
+.reply-meta button:hover,
+.btn-reply:hover,
+.btn-edit:hover,
+.btn-delete:hover {
+	text-decoration: underline;
+}
+
+/* =============================== */
+/* 🧩 무한 대댓글 스타일 개선 */
+.reply-item {
+	display: flex;
+	flex-direction: column;
+	margin-left: 40px;
+	padding-left: 10px;
+	border-left: 2px solid #ccc;
+	background: #fff;
+	border-radius: 5px;
+	margin-top: 8px;
+}
+
+.reply-item + .reply-item {
+	margin-top: 6px;
+}
+
+.reply-item .reply-item {
+	margin-left: 25px;
+	border-color: #bbb;
+}
+
+/* =============================== */
+/* 🗨️ 답글 입력폼 */
+.reply-form {
+	margin-top: 8px;
+	padding: 8px;
+	background: #f9f9f9;
+	border-radius: 6px;
+}
+
+.reply-form textarea {
+	width: 100%;
+	height: 60px;
+	resize: none;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	padding: 6px;
+	font-size: 14px;
+	box-sizing: border-box;
+}
+
+.reply-form button {
+	margin-top: 6px;
+	margin-right: 4px;
+	padding: 4px 10px;
+	font-size: 13px;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.btn-submit-reply {
+	background-color: #4a90e2;
+	color: #fff;
+}
+
+.btn-cancel-reply {
+	background-color: #999;
+	color: #fff;
+}
+
+/* =============================== */
+/* ✍️ 수정 영역 */
+.edit-content {
+	width: 100%;
+	height: 70px;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	padding: 8px;
+	margin-top: 6px;
+	font-size: 14px;
+	resize: none;
+	background: #fff;
+}
+
+.btn-save-edit, .btn-cancel-edit {
+	margin-top: 4px;
+	margin-right: 4px;
+	padding: 5px 10px;
+	border-radius: 5px;
+	border: none;
+	cursor: pointer;
+	font-size: 13px;
+}
+
+.btn-save-edit {
+	background: #4a90e2;
+	color: #fff;
+}
+
+.btn-cancel-edit {
+	background: #aaa;
+	color: #fff;
+}

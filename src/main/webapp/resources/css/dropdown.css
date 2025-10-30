@@ -1,0 +1,128 @@
+@charset "UTF-8";
+
+/* ===== 드롭다운 기본 구조 ===== */
+.nav__dropdown {
+  position: relative;
+  display: inline-flex; /* inline-block 대신 inline-flex로 정렬 안정화 */
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: normal;
+}
+
+/* 드롭다운 버튼 */
+.nav__dropbtn {
+  background: none;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: #111;
+  line-height: 1.4;
+  padding: 0;
+  margin: 0;
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.nav__dropbtn:hover {
+  color: #2b78e4;
+}
+
+/* 드롭다운 메뉴 박스 */
+.nav__dropdown-content {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  background: #fff;
+  min-width: 160px;
+  border-radius: 6px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  z-index: 2000;
+  overflow: hidden;
+}
+
+/* 메뉴 항목 */
+.nav__dropdown-content a {
+  display: block;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.4;
+  background: #fff;
+  white-space: nowrap;
+}
+
+.nav__dropdown-content a:hover {
+  background: #f1f1f1;
+  color: #2b78e4;
+}
+
+/* 드롭다운 활성화 시 표시 */
+.nav__dropdown:hover .nav__dropdown-content {
+  display: block;
+}
+
+/* ===== 네비게이션 보호 (겹침 방지) ===== */
+.nav__dropdown, 
+.nav__dropdown *, 
+.nav__dropdown-content a {
+  box-sizing: border-box;
+  font-family: inherit;
+  vertical-align: middle;
+}
+
+/* 관리자 페이지에서 nav 높이 유지 */
+.nav__dropdown-content {
+  line-height: normal !important;
+}
+
+/* 단일 링크 (드롭다운 없는 메뉴용) */
+.nav__link, .nav__dropbtn {
+  background: none;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: #111;
+  line-height: 1.4;
+  padding: 0;
+  margin: 0 6px;
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav__link:hover, .nav__dropbtn:hover {
+  color: #2b78e4;
+}
+
+/* hover 효과 시 일관성 있게 underline 추가하고 싶을 경우 */
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: #2b78e4;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.nav__link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav__dropdown, .nav__dropdown * {
+  transform: translateZ(0); /* nav와 동일한 렌더링 레이어 유지 */
+}
